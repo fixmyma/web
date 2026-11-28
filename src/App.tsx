@@ -7,11 +7,13 @@ import { resolveReportingRoute } from './routing'
 import { BrandMark, Icon } from './components/Icon'
 import { LiveReportPreview } from './components/LiveReportPreview'
 import './App.css'
+import './motion.css'
 
 function App() {
   const [draft, setDraft] = useState<ReportDraft>({ category: '', location: '', description: '' })
   const [errors, setErrors] = useState<ReportErrors>({})
   const [preview, setPreview] = useState(false)
+  const [hasOpenedPreview, setHasOpenedPreview] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
   const formRef = useRef<HTMLFormElement>(null)
@@ -45,6 +47,7 @@ function App() {
       return
     }
     setCopyState('idle')
+    setHasOpenedPreview(true)
     setPreview(true)
   }
 
@@ -100,7 +103,7 @@ function App() {
             </ol>
 
             {preview ? (
-              <div className="panel-content preview">
+              <div className="panel-content preview view-enter">
                 <div className="field">
                   <div className="section-heading"><h2 id="report-title">Dein Meldetext</h2><Icon name="copy" /></div>
                   <p className="hint" id="report-hint">Prüfe Ort und Beschreibung, bevor du die Meldung weitergibst.</p>
@@ -110,7 +113,7 @@ function App() {
                 <div className="copy-actions">
                   <button className="primary" type="button" onClick={copy} disabled={copyState === 'copying'}>
                     {copyState === 'copying' ? 'Wird kopiert …' : copyState === 'copied' ? 'Meldetext erneut kopieren' : 'Meldetext kopieren'}
-                    <Icon name={copyState === 'copied' ? 'check' : 'copy'} />
+                    <Icon name={copyState === 'copied' ? 'check' : 'copy'} className={copyState === 'copied' ? 'copy-confirmation' : ''} />
                   </button>
                   <p className={`copy-status ${copyState === 'copied' ? 'copy-success' : ''}`} role="status" aria-live="polite">
                     {copyState === 'copied' && 'Meldetext kopiert. Du kannst ihn jetzt selbst weitergeben. Es wurde nichts versendet.'}
@@ -143,7 +146,7 @@ function App() {
                 <button className="text-button" type="button" onClick={() => setPreview(false)}><Icon name="back" /> Angaben bearbeiten</button>
               </div>
             ) : (
-              <form className="panel-content" ref={formRef} onSubmit={submit} noValidate>
+              <form className={`panel-content ${hasOpenedPreview ? 'view-enter' : ''}`} ref={formRef} onSubmit={submit} noValidate>
                 <div className="form-heading"><h2>Was ist dir aufgefallen?</h2><p className="hint">Alle drei Angaben helfen, deinen Schaden einzuordnen.</p></div>
                 {Object.values(errors).some(Boolean) && (
                   <p className="error error-summary" role="alert"><Icon name="info" /> Bitte ergänze die markierten Angaben.</p>
