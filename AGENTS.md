@@ -1,70 +1,62 @@
-# Arbeitsregeln für KI-Assistenten
+# Agent instructions
 
-Diese Regeln gelten für das gesamte Repository. Konkrete Anweisungen des Nutzers zur aktuellen Aufgabe haben Vorrang. Lies vor Änderungen diese Datei und die betroffenen Projektdateien.
+These instructions apply to this repository. Explicit instructions for the current task take precedence. Read this file and the affected project files before editing.
 
-## Projektkontext
+## Language
 
-FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreiben, einen verifizierten Meldeweg zu finden und einen Meldetext zur eigenen Weitergabe vorzubereiten.
+- Use English for repository and organization documentation, agent instructions, code comments, commit messages, and pull requests.
+- Keep the Mannheim-facing app UI in clear German. Preserve proper names and exact UI labels when quoting them in documentation.
 
-- Aktueller Stand: Frontend-MVP mit React, TypeScript und Vite; Vitest für Tests, Oxlint für Linting. Verwende npm und die vorhandenen npm-Skripte. Die CI verwendet Node.js 24.
-- Ablauf: Kategorie, Ort und Beschreibung eingeben, Vorschau prüfen, Angaben bei Bedarf ohne Datenverlust bearbeiten und Meldetext kopieren.
-- Referenzfall: kaputte Glasscheibe am Wartehäuschen der Haltestelle Waldhof Nord in Mannheim.
-- Es gibt aktuell kein Backend, keine dauerhafte Speicherung und keinen automatischen Versand. Eingaben liegen im React-Arbeitsspeicher und gehen beim Neuladen verloren. Neue Speicherung oder Versandfunktionen gehören nur in ausdrücklich entsprechend beauftragte Aufgaben.
-- Ein offizieller Kontaktweg bestätigt nicht automatisch die Eigentümerschaft oder Wartungszuständigkeit für ein einzelnes Objekt. Kontakte und Zuständigkeiten niemals erfinden. Neue Zuordnungen anhand offizieller Quellen prüfen und Quelle sowie Prüfdatum festhalten. Unklarheiten in der Oberfläche sichtbar lassen.
+## Project
 
-## Git und Branches
+FixMyMA helps people describe damage in Mannheim, find a verified reporting route, and prepare a message to forward themselves.
 
-- Prüfe vor jeder Aufgabe `git status`, den aktuellen Branch und vorhandene Anweisungen. Bewahre lokale Änderungen des Nutzers; überschreibe, verwerfe oder committe sie nicht ungefragt mit.
-- **Dieses öffentliche Repository ausschließlich mit der privaten Identität verwenden:** Git-Autor und Committer `Adem <a.ragam2007@gmail.com>`, GitHub-Account `ademragam`. Vor Commits beide Identitäten mit `git var GIT_AUTHOR_IDENT` und `git var GIT_COMMITTER_IDENT` prüfen; vor Pushes den Account mit `gh api --hostname github.com user` prüfen. SAP-Identitäten und SAP-Signierschlüssel hier niemals verwenden; sie gehören ausschließlich in die Firmenumgebung.
-- **Für jede neue Änderungsaufgabe zuerst einen eigenen Branch erstellen, bevor irgendeine Datei geändert wird.** Das gilt auch für Tests, Dokumentation, Konfiguration, Abhängigkeiten und diese Datei.
-- Basis ist der aktuelle Stand von `origin/main`: zuerst `git fetch origin`, dann beispielsweise `git switch -c test/should-test-names origin/main`. Nicht versehentlich das Tracking des neuen Branches auf `origin/main` belassen; beim ersten Push `git push -u origin <branch>` verwenden.
-- Verwende aussagekräftige Namen mit `feat/`, `fix/`, `test/`, `docs/`, `refactor/` oder `chore/`.
-- Zusammengehörige Änderungen und Nachbesserungen derselben Aufgabe bleiben auf demselben Aufgabenbranch. Eine neue, unabhängige Aufgabe erhält einen neuen Branch. Bereits gemergte Branches nicht für weitere Änderungen wiederverwenden.
-- Niemals direkt auf `main` ändern, committen oder pushen. Keine Force-Pushes, destruktiven Resets oder Umgehung von Repository-Regeln ohne ausdrücklichen Auftrag.
-- Commits, Pushes und PRs im vom Nutzer beauftragten Umfang ausführen. Ein Auftrag zum Committen, Pushen oder Erstellen eines PRs ist **kein** Auftrag zum Mergen.
-- **Für die beauftragte Arbeit regelmäßig eigenständig Zwischencommits erstellen.** Der Nutzer hat das fortlaufende Committen ausdrücklich autorisiert; dafür nicht bei jedem Schritt erneut nachfragen. Nach einer abgeschlossenen, sinnvoll prüfbaren Teiländerung committen, statt alle Änderungen bis zum Aufgabenende zu sammeln. Neue Arbeit erst nach dem passenden Zwischencommit fortsetzen.
-- Nur eigene Änderungen der aktuellen Aufgabe stagen; fremde oder sachfremde Änderungen erhalten. Zusammengehörige Dateien gemeinsam committen, damit jeder Commit einen nachvollziehbaren und funktionsfähigen Stand enthält. Abhängigkeiten samt Lockfile, eine Funktion und ihre nötigen Styles gehören jeweils zusammen. Keine künstlichen Einzeldatei- oder ungeprüften Zwischenstände erzeugen.
-- Diese Erlaubnis betrifft lokale Commits. Pushes, PRs und Merges benötigen weiterhin einen entsprechenden Nutzerauftrag.
-- **PRs nur auf ausdrückliche Anweisung des Nutzers mergen.** Vor einem autorisierten Merge müssen die relevanten Checks erfolgreich sein. Branches nach dem Merge behalten, sofern keine Löschung beauftragt wurde.
+- Stack: React, TypeScript, Vite, Tailwind CSS, Vitest, and Oxlint. Use npm and existing scripts. CI uses Node.js 24.
+- Flow: category, location, description, preview, edit without data loss, and copy.
+- Reference case: a broken glass pane in the shelter at the Waldhof Nord stop.
+- There is no backend, persistent storage, or automatic delivery. Drafts live in React memory and are lost on reload. Add storage or delivery only when explicitly requested.
+- Never invent contacts or responsibility. Verify new reporting routes against official sources and record the source and verification date. An official contact does not prove ownership or maintenance responsibility for an individual asset. Keep uncertainty visible.
 
-## Umsetzung und Aufbau
+## Git and review
 
-- Bestehendes React-/TypeScript-/Vite-Setup und vorhandene Skripte weiterverwenden. Änderungen auf die Aufgabe begrenzen; keine unnötigen Frameworks oder Abhängigkeiten hinzufügen.
-- `src/App.tsx` und CSS: Oberfläche und Interaktion.
-- `src/report.ts`: Kategorien, Eingabeprüfung und Meldetext.
-- `src/contacts.ts`: Meldestellen und Quellenstand.
-- `src/routing.ts`: Zuordnungslogik, getrennt von der UI.
-- `src/clipboard.ts`: Kopieren und erkennbarer Fehlerfall.
-- `tests/`: Vitest-Tests in TypeScript.
-- `README.md`: Einrichtung, aktuelle Befehle und Funktionsgrenzen. Bei Änderungen am Ablauf oder an Skripten aktuell halten.
-- Keine Zugangsdaten, Tokens, privaten Daten oder lokalen Umgebungsdateien committen. Lockfile bei Abhängigkeitsänderungen aktualisieren und mitführen.
+- Check `git status` and the current branch before each task. Preserve unrelated local changes.
+- Verify that author and committer use the contributor's intended identity. Never adopt another person's identity. Keep personal account settings and credentials out of tracked files.
+- **Create a task branch before editing any file**, including documentation and configuration. Start from current `origin/main`: `git fetch origin`, then `git switch --no-track -c <branch> origin/main`.
+- Use descriptive branch names with `feat/`, `fix/`, `test/`, `docs/`, `refactor/`, or `chore/`. Keep related follow-ups on the same task branch; never reuse a merged branch for new work.
+- Never edit, commit, or push directly on `main`. Do not force-push, reset destructively, or bypass repository rules without an explicit request.
+- **Present changes for review before committing. Commit only after explicit approval.** Use small, coherent Conventional Commits with English imperative descriptions, such as `feat: add live report preview`.
+- Stage only changes within the approved scope. Keep dependencies and their lockfile together; keep each feature and its required styles together.
+- Commit approval does not authorize pushes, PRs, or merges. Perform each action only within the requested scope.
+- **Merge PRs only when explicitly requested**, after relevant checks pass. Retain branches unless deletion is requested.
+- On the first push, set tracking with `git push -u origin <branch>`.
 
-## Oberfläche
+## Implementation
 
-- Deutsche, verständliche UI-Texte; mobile Bedienung hat Priorität.
-- Dunkelblau für Text, kräftiges Blau für Hauptaktionen und gedämpftes Grün für gewählte Kategorien und Bestätigungen. Große Klickflächen, sichtbare Fokuszustände und gut zugeordnete Fehlermeldungen beibehalten.
-- Die Live-Vorschau unterstützt die Eingabe von Kategorie, Ort und Beschreibung. Sie bleibt lokal, kennzeichnet unvollständige Angaben und ersetzt keine vollständige Prüfung vor dem Kopieren.
-- Kurze Übergänge sollen Auswahl, Ansichtswechsel und Kopiererfolg verdeutlichen. `prefers-reduced-motion` respektieren; keine dauerhaft laufenden oder ablenkenden Animationen hinzufügen.
-- Kategorie, Ort und Beschreibung stehen im Mittelpunkt. Keine Marketing-Hero-Flächen oder dekorativen Karten hinzufügen.
-- Vorschau und Bearbeiten müssen Eingaben erhalten. Clipboard-Fehler verständlich anzeigen und manuelles Kopieren ermöglichen. Nicht behaupten, dass eine Meldung versendet wurde, wenn nur Text vorbereitet oder kopiert wurde.
+- Keep the existing setup and avoid unnecessary frameworks or dependencies.
+- `src/App.tsx`, `src/components/`, and CSS handle UI and interaction.
+- `src/report.ts` handles categories, validation, and report text; `src/contacts.ts` holds verified contacts; `src/routing.ts` handles matching; `src/clipboard.ts` handles copying and failure.
+- Keep tests in `tests/`. Update `README.md` when commands, flow, or product limits change.
+- Never commit credentials, private data, or local environment files. Update the lockfile when dependencies change.
 
-## Tests und Prüfungen
+## UI
 
-- Tests mit Vitest und TypeScript schreiben.
-- **Jede Testbeschreibung bei `test` oder `it` muss mit `should` beginnen**, gefolgt vom erwarteten Verhalten. Das gilt auch für parametrisierte Tests. Beispiel: `test('should reject an empty location', ...)`.
-- `describe` benennt das getestete Thema und benötigt keinen `should`-Präfix.
-- **Nur die nötigen, aussagekräftigen Tests schreiben.** Geändertes Verhalten und relevante Fehlerfälle absichern; vorhandene sinnvolle Testabdeckung erhalten. Keine zusätzlichen Tests nur für Testanzahl oder Coverage.
-- Keine Tests, die die Implementierung nachbauen oder lediglich feste Werte, triviale Rechnungen oder die eigene Mock-Konfiguration bestätigen. Bei kleinen, reversiblen UI- oder Textänderungen reichen oft vorhandene Prüfungen und gezielte Browserchecks; neue Tests nur bei zusätzlichem Nutzen.
-- Vor einem Commit mit Code-, Test-, Abhängigkeits- oder CI-Änderungen ausführen: `npm test`, `npm run lint` und `npm run build`. Fehler aus den eigenen Änderungen beheben. `npm run build` prüft auch die TypeScript-Typen der Tests.
-- Bei reinen Dokumentationsänderungen mindestens den Diff auf Inhalt und mit `git diff --check` prüfen; nicht unnötig Builds wiederholen.
-- Auf Windows bei gesperrtem `npm.ps1` die Variante `npm.cmd` verwenden. Watch-Modus für die Entwicklung: `npm run test:watch`.
-- Bei UI-Änderungen, sofern Browserzugriff verfügbar ist, bei 390 px und auf Desktop prüfen: Validierung, Vorschau, Zurückgehen/Bearbeiten und Kopieren. Logiktests ersetzen keine Browserprüfung.
-- Nur tatsächlich ausgeführte Prüfungen als bestanden melden. Fehlenden Browserzugriff oder andere Prüflücken ausdrücklich nennen.
+- Prioritize mobile usability. Use navy text, blue primary actions, and muted green selection and confirmation. Keep large targets, visible keyboard focus, and associated error messages.
+- Keep category, location, and description central. Avoid marketing hero sections and decorative cards.
+- Live preview stays local, identifies incomplete inputs, and does not replace the full review before copying. Editing must preserve the draft.
+- Explain clipboard failures and allow manual copying. Never claim delivery when only preparing or copying a message.
+- Use short transitions to clarify interaction and respect `prefers-reduced-motion`. Avoid continuous or distracting animation.
 
-## Commits, PRs und Abschluss
+## Checks
 
-- **Conventional Commits mit klaren englischen Nachrichten verwenden:** `type: imperative description` oder `type(scope): imperative description`. Geeignete Typen sind `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci` und `chore`. Beispiele: `feat: add live report preview`, `fix(clipboard): preserve manual copy selection`, `docs: require incremental conventional commits`.
-- Kleine, zusammengehörige Commits während der Arbeit erstellen. Die Nachricht benennt die tatsächliche Änderung; keine unspezifischen Namen wie `update`, `changes` oder `WIP`. Relevante Prüfungen vor Code-Commits durchführen; reine Dokumentationscommits brauchen keinen erneuten Build.
-- PR-Titel und Beschreibung auf Englisch schreiben. **Beschreibung kurz und konkret halten:** Ziel bzw. Problem, wichtigste Änderungen und tatsächlich ausgeführte Prüfungen. Relevante Prüflücken knapp nennen; keine langen Dateilisten, Commit-Chronologien oder ausführlichen Testprotokolle.
-- Keine fremden oder sachfremden Änderungen in einen Commit oder PR aufnehmen.
-- Zum Abschluss kurz nennen: was geändert wurde, Branch, gegebenenfalls Commit-Hash und PR-Link, Prüfergebnisse sowie offene Punkte. Klar zwischen lokal geändert, committet, gepusht, PR erstellt und gemergt unterscheiden.
+- Write tests with Vitest and TypeScript. Every `test` or `it` description must begin with `should`, including parameterized cases. `describe` does not need this prefix.
+- **Write only necessary, meaningful tests** for changed behavior and relevant failures. Preserve useful coverage. Avoid tests that repeat implementation, assert trivial calculations or fixed values, or merely confirm their own mocks.
+- Small, reversible UI or text changes may need only existing checks and focused browser verification. Add tests when they provide additional value, not to increase test counts or coverage.
+- Before code, test, dependency, or CI commits, run `npm test`, `npm run lint`, and `npm run build`. The build also checks test types. Fix failures caused by the changes.
+- For documentation-only changes, review the diff and run `git diff --check`; do not rerun builds unnecessarily.
+- For UI changes, when browser access is available, check at 390 px and desktop: validation and focus, preview, editing, and clipboard success and failure. Logic tests do not replace browser checks.
+- Report only checks actually performed and disclose relevant verification gaps.
+
+## Pull requests and handoff
+
+- Keep PR titles and descriptions in English. **Be brief and concrete:** state the goal, main changes, and actual validation. Mention relevant gaps without long file lists, commit histories, or test logs.
+- At handoff, state what changed, the branch, relevant commit or PR links, checks, and remaining work. Distinguish local changes, commits, pushes, PR creation, and merging.
