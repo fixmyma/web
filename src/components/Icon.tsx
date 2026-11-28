@@ -34,7 +34,7 @@ export function BrandMark() {
     <svg className="brand-mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">
       <rect width="38" height="38" rx="10" fill="currentColor" />
       <path d="M9 9h8v8H9zm12 0h8v8h-8zM9 21h8v8H9z" fill="white" />
-      <path d="m21 25 3 3 6-7" stroke="#D4EE47" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m21 25 3 3 6-7" stroke="#dceacb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

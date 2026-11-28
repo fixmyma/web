@@ -12,7 +12,10 @@
   --font-sans: 'Manrope Variable', 'Segoe UI', sans-serif;
   --color-ink: #142b46;
   --color-muted: #536376;
-  --color-lime: #d4ee47;
+  --color-primary: #2459d3;
+  --color-primary-hover: #1c48af;
+  --color-selection: #dceacb;
+  --color-success: #3e643a;
   --color-canvas: #f3f5f7;
   --color-line: #dce2e8;
   --color-error: #a12b29;
@@ -33,6 +36,6 @@
   button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   button, summary { cursor: pointer; }
   a { color: inherit; text-underline-offset: 4px; }
-  :focus-visible { outline: 3px solid #255fc3; outline-offset: 4px; }
-  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+  ::selection { background: var(--color-selection); color: var(--color-ink); }
 }
