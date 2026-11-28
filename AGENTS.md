@@ -21,6 +21,9 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 - Zusammengehörige Änderungen und Nachbesserungen derselben Aufgabe bleiben auf demselben Aufgabenbranch. Eine neue, unabhängige Aufgabe erhält einen neuen Branch. Bereits gemergte Branches nicht für weitere Änderungen wiederverwenden.
 - Niemals direkt auf `main` ändern, committen oder pushen. Keine Force-Pushes, destruktiven Resets oder Umgehung von Repository-Regeln ohne ausdrücklichen Auftrag.
 - Commits, Pushes und PRs im vom Nutzer beauftragten Umfang ausführen. Ein Auftrag zum Committen, Pushen oder Erstellen eines PRs ist **kein** Auftrag zum Mergen.
+- **Für die beauftragte Arbeit regelmäßig eigenständig Zwischencommits erstellen.** Der Nutzer hat das fortlaufende Committen ausdrücklich autorisiert; dafür nicht bei jedem Schritt erneut nachfragen. Nach einer abgeschlossenen, sinnvoll prüfbaren Teiländerung committen, statt alle Änderungen bis zum Aufgabenende zu sammeln. Neue Arbeit erst nach dem passenden Zwischencommit fortsetzen.
+- Nur eigene Änderungen der aktuellen Aufgabe stagen; fremde oder sachfremde Änderungen erhalten. Zusammengehörige Dateien gemeinsam committen, damit jeder Commit einen nachvollziehbaren und funktionsfähigen Stand enthält. Abhängigkeiten samt Lockfile, eine Funktion und ihre nötigen Styles gehören jeweils zusammen. Keine künstlichen Einzeldatei- oder ungeprüften Zwischenstände erzeugen.
+- Diese Erlaubnis betrifft lokale Commits. Pushes, PRs und Merges benötigen weiterhin einen entsprechenden Nutzerauftrag.
 - **PRs nur auf ausdrückliche Anweisung des Nutzers mergen.** Vor einem autorisierten Merge müssen die relevanten Checks erfolgreich sein. Branches nach dem Merge behalten, sofern keine Löschung beauftragt wurde.
 
 ## Umsetzung und Aufbau
@@ -38,7 +41,9 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 ## Oberfläche
 
 - Deutsche, verständliche UI-Texte; mobile Bedienung hat Priorität.
-- Dunkelblau für Text, Lime gezielt für Hauptaktion und gewählte Kategorie. Große Klickflächen, sichtbare Fokuszustände und gut zugeordnete Fehlermeldungen beibehalten.
+- Dunkelblau für Text, kräftiges Blau für Hauptaktionen und gedämpftes Grün für gewählte Kategorien und Bestätigungen. Große Klickflächen, sichtbare Fokuszustände und gut zugeordnete Fehlermeldungen beibehalten.
+- Die Live-Vorschau unterstützt die Eingabe von Kategorie, Ort und Beschreibung. Sie bleibt lokal, kennzeichnet unvollständige Angaben und ersetzt keine vollständige Prüfung vor dem Kopieren.
+- Kurze Übergänge sollen Auswahl, Ansichtswechsel und Kopiererfolg verdeutlichen. `prefers-reduced-motion` respektieren; keine dauerhaft laufenden oder ablenkenden Animationen hinzufügen.
 - Kategorie, Ort und Beschreibung stehen im Mittelpunkt. Keine Marketing-Hero-Flächen oder dekorativen Karten hinzufügen.
 - Vorschau und Bearbeiten müssen Eingaben erhalten. Clipboard-Fehler verständlich anzeigen und manuelles Kopieren ermöglichen. Nicht behaupten, dass eine Meldung versendet wurde, wenn nur Text vorbereitet oder kopiert wurde.
 
@@ -56,7 +61,8 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 
 ## Commits, PRs und Abschluss
 
-- Kleine, zusammengehörige Commits mit klaren englischen Nachrichten erstellen, z. B. `test: use should-prefixed descriptions`.
+- **Conventional Commits mit klaren englischen Nachrichten verwenden:** `type: imperative description` oder `type(scope): imperative description`. Geeignete Typen sind `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci` und `chore`. Beispiele: `feat: add live report preview`, `fix(clipboard): preserve manual copy selection`, `docs: require incremental conventional commits`.
+- Kleine, zusammengehörige Commits während der Arbeit erstellen. Die Nachricht benennt die tatsächliche Änderung; keine unspezifischen Namen wie `update`, `changes` oder `WIP`. Relevante Prüfungen vor Code-Commits durchführen; reine Dokumentationscommits brauchen keinen erneuten Build.
 - PR-Titel und Beschreibung auf Englisch schreiben. Problem bzw. Ziel, resultierendes Verhalten, relevante Änderungen und tatsächlich ausgeführte Prüfungen nennen. Offene Prüflücken angeben.
 - Keine fremden oder sachfremden Änderungen in einen Commit oder PR aufnehmen.
 - Zum Abschluss kurz nennen: was geändert wurde, Branch, gegebenenfalls Commit-Hash und PR-Link, Prüfergebnisse sowie offene Punkte. Klar zwischen lokal geändert, committet, gepusht, PR erstellt und gemergt unterscheiden.
