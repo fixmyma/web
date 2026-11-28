@@ -1,22 +1,38 @@
-﻿:root {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #142b46;
-  background: #fafbfc;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --ink: #142b46;
-  --secondary: #526174;
-  --line: #c8cfd7;
-  --lime: #d4ee47;
-  --error: #a12b29;
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-button, input, textarea { font: inherit; }
-button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
-a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid #255fc3; outline-offset: 4px; }
-p { margin: 0; }
+@theme {
+  --font-sans: 'Manrope Variable', 'Segoe UI', sans-serif;
+  --color-ink: #142b46;
+  --color-muted: #536376;
+  --color-lime: #d4ee47;
+  --color-canvas: #f3f5f7;
+  --color-line: #dce2e8;
+  --color-error: #a12b29;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { margin: 0; min-width: 320px; }
+  button, input, textarea { font: inherit; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button, summary { cursor: pointer; }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid #255fc3; outline-offset: 4px; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+}
