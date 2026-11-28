@@ -1,0 +1,34 @@
+@layer components {
+  .category { transition: background-color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out; }
+  .category .category-icon { transition: color 140ms ease-out; }
+  .primary { transition: background-color 140ms ease-out, border-color 140ms ease-out; }
+  .primary[type='submit'] > .icon { transition: transform 140ms ease-out; }
+  .primary[type='submit']:hover > .icon { transform: translateX(3px); }
+  .guide > summary .icon { transition: transform 140ms ease-out; }
+  .draft-status { transition: background-color 160ms ease-out, color 160ms ease-out; }
+  .view-enter { animation: view-enter 180ms ease-out; }
+  .copy-success { animation: confirmation-enter 160ms ease-out; }
+  .copy-confirmation path { stroke-dasharray: 24; animation: check-draw 200ms ease-out; }
+
+  @keyframes view-enter {
+    from { opacity: 0.6; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes confirmation-enter {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes check-draw {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category, .category .category-icon, .primary, .primary[type='submit'] > .icon,
+    .guide > summary .icon, .draft-status { transition: none; }
+    .primary[type='submit']:hover > .icon { transform: none; }
+    .view-enter, .copy-success, .copy-confirmation path { animation: none; }
+  }
+}

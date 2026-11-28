@@ -6,9 +6,13 @@ Mit FixMyMA kannst du einen Schaden in Mannheim beschreiben, den passenden Melde
 
 [Ablauf](#ablauf) · [Lokal starten](#lokal-starten) · [Meldewege](#meldewege-und-quellen) · [Organisation](https://github.com/fixmyma)
 
+Die Oberfläche verwendet Tailwind CSS 4 über das Vite-Plugin, gemeinsame Farb- und Schrifttokens sowie ergänzende Komponentenstile. Manrope wird lokal mit der App ausgeliefert; dafür ist kein externer Fontabruf nötig. Header und Footer bieten Sprungnavigation. Hauptaktionen sind blau, Auswahl und Bestätigung gedämpft grün. Kurze Übergänge respektieren die Systemeinstellung für reduzierte Bewegung. Die [Designbewertung und Gestaltungsrichtung](docs/website-design.md) halten die Entscheidungen und Prüfungen fest.
+
 ## Ablauf
 
-Kategorie, Ort und Beschreibung eingeben, dann „Meldung vorbereiten“. In der Vorschau lassen sich die Angaben prüfen, kopieren und mit „Angaben bearbeiten“ ohne Datenverlust ändern. Ohne Clipboard-Zugriff wird der Text zum manuellen Kopieren markiert. Die Angaben liegen nur im React-Speicher; ein Neuladen verwirft sie. Keine Daten werden automatisch an eine Meldestelle übertragen.
+Kategorie, Ort und Beschreibung eingeben. Die Live-Vorschau zeigt die Angaben während des Schreibens: auf Desktop neben dem Formular, auf kleinen Bildschirmen darunter. „Bereit zum Prüfen“ erscheint erst, wenn alle drei Angaben die Formularprüfung erfüllen. Lange Beschreibungen werden in dieser kompakten Ansicht nach sechs Zeilen gekürzt dargestellt.
+
+Mit „Meldung vorbereiten“ den vollständigen Meldetext prüfen und kopieren. „Angaben bearbeiten“ erhält alle Eingaben. Die Hilfe „So funktioniert’s“ ist aufklappbar; Header- und Footer-Links öffnen sie direkt. Ohne Clipboard-Zugriff wird der vollständige Text zum manuellen Kopieren markiert. Die Angaben liegen nur im React-Speicher; ein Neuladen verwirft sie. Keine Daten werden automatisch an eine Meldestelle übertragen.
 
 ## Lokal starten
 
@@ -48,6 +52,10 @@ Dependabot prüft npm-Abhängigkeiten und GitHub Actions montags um 09:00 Uhr (E
 
 CodeQL verwendet GitHubs Default Setup für JavaScript/TypeScript. Ergebnisse stehen unter **Security → Code scanning**; Dependabot-Hinweise unter **Security → Dependabot**.
 
-## Noch manuell prüfen
+## Browserprüfung und offene Gerätetests
 
-Bei 390 px und Desktop: leeres Formular absenden, Fehler/Fokus prüfen; Haltestelle / Waldhof Nord / Glasschaden eingeben; Vorschau prüfen; zurückgehen und Eingaben ändern; Text kopieren und in einen lokalen Texteditor einfügen; verweigerte Clipboard-Berechtigung und unbekannte Orte prüfen. Auch Tastaturbedienung, Zoom und echte mobile Bildschirmtastatur sind zu prüfen.
+Am 28.11.2026 mit Playwright in Chromium bei 390 px und 1440 px geprüft: leeres Formular mit Fehlerzuordnung und Fokus, Haltestelle / Waldhof Nord / Glasschaden, Vorschau, Bearbeiten ohne Datenverlust, echtes Schreiben und Lesen der Zwischenablage, manuelles Kopieren nach simuliertem Clipboard-Berechtigungsfehler, unbekannte Meldewege, 2.000 Zeichen ohne horizontalen Überlauf sowie Header-/Footer-Sprungnavigation. Skip-Link, Radioauswahl per Pfeiltaste und Tab zum Ortsfeld wurden ebenfalls geprüft. Layouts bei 320, 390, 768, 1024 und 1440 px blieben innerhalb der Bildschirmbreite.
+
+Die Live-Vorschau wurde mit vollständigen, leeren und zu kurzen Angaben geprüft. Header-/Footer-Links öffnen die Ablaufhilfe, die sich wieder schließen lässt. Der vollständige Meldetext enthält auch bei 2.000 Zeichen die gesamte Beschreibung. Alle Hauptabläufe wurden zusätzlich mit `prefers-reduced-motion: reduce` geprüft: ergänzte Animationen und Übergänge sind dann deaktiviert. Beim ersten Laden des Formulars gibt es keine Eingangsanimation.
+
+Offen bleiben echte Mobilgeräte und Bildschirmtastatur, Safari/Firefox, Screenreader sowie eine vollständige Prüfung bei Browserzoom. Die Browserprüfung ersetzt diese Gerätetests nicht.
