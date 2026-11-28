@@ -5,12 +5,14 @@ import type { ReportDraft, ReportErrors } from './report'
 import { copyReport } from './clipboard'
 import { resolveReportingRoute } from './routing'
 import { BrandMark, Icon } from './components/Icon'
+import { LiveReportPreview } from './components/LiveReportPreview'
 import './App.css'
 
 function App() {
   const [draft, setDraft] = useState<ReportDraft>({ category: '', location: '', description: '' })
   const [errors, setErrors] = useState<ReportErrors>({})
   const [preview, setPreview] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
   const formRef = useRef<HTMLFormElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -66,7 +68,7 @@ function App() {
           </a>
           <nav className="site-nav" aria-label="Hauptnavigation">
             <a className="nav-current" href="#meldung">Meldung erstellen <Icon name="arrow" /></a>
-            <a href="#ablauf">So geht’s <Icon name="arrow" /></a>
+            <a href="#ablauf" onClick={() => setGuideOpen(true)}>So geht’s <Icon name="arrow" /></a>
             <a href="#ueber">Über uns <Icon name="arrow" /></a>
           </nav>
           <span className="city flex items-center gap-2 text-sm text-muted"><Icon name="pin" /> Mannheim</span>
@@ -198,14 +200,22 @@ function App() {
             )}
           </section>
 
-          <aside id="ablauf" className="guide" aria-labelledby="guide-title">
-            <h2 id="guide-title">Von gesehen{' '}<br />zu gemeldet.</h2>
-            <p className="guide-intro">Wir helfen dir beim ersten Schritt. Die Meldung gibst du selbst weiter.</p>
-            <ol className="guide-steps">
-              <li><span className="guide-number">1</span><div><h3>Schaden beschreiben</h3><p>Wähle eine Kategorie und ergänze Ort und Beschreibung.</p></div></li>
-              <li><span className="guide-number">2</span><div><h3>Text prüfen & kopieren</h3><p>Du erhältst einen Meldetext und, falls bekannt, den offiziellen Meldeweg.</p></div></li>
-              <li><span className="guide-number">3</span><div><h3>Selbst weitergeben</h3><p>Füge den Text bei der passenden Meldestelle ein und sende ihn dort ab.</p></div></li>
-            </ol>
+          <aside className="report-sidebar" aria-label="Vorschau und Hilfe">
+            {!preview ? <LiveReportPreview draft={draft} /> : (
+              <section className="next-step" aria-labelledby="next-step-title">
+                <h2 id="next-step-title">Jetzt bist du dran.</h2>
+                <p>Kopiere deinen Meldetext und gib ihn an die passende Meldestelle weiter. Du entscheidest, wann du ihn absendest.</p>
+                <a href="#report-title">Zum Meldetext <Icon name="arrow" /></a>
+              </section>
+            )}
+            <details id="ablauf" className="guide" open={guideOpen} onToggle={(event) => setGuideOpen(event.currentTarget.open)}>
+              <summary>So funktioniert’s <Icon name="arrow" /></summary>
+              <ol className="guide-steps">
+                <li><span className="guide-number">1</span><div><h3>Schaden beschreiben</h3><p>Wähle eine Kategorie und ergänze Ort und Beschreibung.</p></div></li>
+                <li><span className="guide-number">2</span><div><h3>Text prüfen & kopieren</h3><p>Du erhältst einen Meldetext und, falls bekannt, den offiziellen Meldeweg.</p></div></li>
+                <li><span className="guide-number">3</span><div><h3>Selbst weitergeben</h3><p>Füge den Text bei der passenden Meldestelle ein und sende ihn dort ab.</p></div></li>
+              </ol>
+            </details>
             <div className="privacy-note"><Icon name="shield" /><div><h3>Deine Angaben bleiben hier.</h3><p>Kein automatischer Versand. Beim Neuladen werden deine Eingaben verworfen.</p></div></div>
           </aside>
         </div>
@@ -220,7 +230,7 @@ function App() {
             </div>
             <nav className="footer-nav" aria-label="Weitere Informationen">
               <a href="#meldung">Meldung erstellen <Icon name="arrow" /></a>
-              <a href="#ablauf">So funktioniert’s <Icon name="arrow" /></a>
+              <a href="#ablauf" onClick={() => setGuideOpen(true)}>So funktioniert’s <Icon name="arrow" /></a>
               <a href="https://github.com/fixmyma/web" target="_blank" rel="noreferrer">Auf GitHub ansehen <Icon name="external" /><span className="sr-only"> (neuer Tab)</span></a>
             </nav>
           </div>
