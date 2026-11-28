@@ -1,40 +1,38 @@
-# FixMyMA: eine Unslop-Runde
+# FixMyMA: earlier design review
 
-Review am 22.11.2026 nach [Unslop von Damir Sokolovsky (@heydamir)](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md), CC BY 4.0. Die öffentliche SKILL.md sowie `references/signs.md` und `references/tokens.md` wurden gelesen. Keine Bild- oder Videogenerierung.
+Historical review from 22 November 2026, following [Unslop by Damir Sokolovsky (@heydamir)](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md), CC BY 4.0. The public skill and its `references/signs.md` and `references/tokens.md` were read. No images or videos were generated.
 
-## Grundlage und Grenze
+## Scope
 
-Geprüft wurden `src/App.tsx`, `src/App.css` und `src/index.css` nach Etappe 2. Kein Screenshot-Review: Der Browserhost war nicht verfügbar; der alternative Zugriff auf das vorhandene Chrome-Fenster wurde vom Computer-Use-Tool abgelehnt. Die folgenden Befunde beruhen auf Markup, CSS und Interaktionscode. Die Darstellung bei 390 px und auf Desktop bleibt manuell zu prüfen.
+Reviewed `src/App.tsx`, `src/App.css`, and `src/index.css` after the second implementation stage. Browser access was unavailable, so these findings came from markup, styles, and interaction code. Desktop and 390 px screenshots were not reviewed at that time.
 
-## Audit
+## Findings
 
-- Vorschau / Copy: lange Erklärung, Quelle und dreiteilige Anleitung stehen vor der Kopieraktion; die nächste Handlung ist unnötig weit unten.
-- Vorschau / Layout: der vollständige Meldetext steckt in einem Textfeld mit eigener Scrollfläche. Bei mehrzeiligen Beschreibungen ist nicht alles direkt sichtbar.
-- Formular / Copy: „Straße & Gehweg“ und der lange Beispieltext beanspruchen viel Breite.
-- Formular / Details: Die Grenze von 2.000 Zeichen ist unsichtbar; Fehler haben keinen gemeinsamen Hinweis und Radiofehler sind nur am Fieldset beschrieben.
-- Typografie: mehrere Überschriften verwenden Gewicht 600; Haupt- und Abschnittsüberschriften brauchen für die Hierarchie nicht dieselbe Betonung wie Feldlabels.
-- Keine Verläufe, Glows, Emoji, Badges, Deko-Karten oder unnötigen Animationen gefunden. Einstufung: gezielter Feinschliff, keine neue Gestaltungsrichtung.
+- Preview: lengthy routing guidance and source information placed the copy action too far down the page.
+- Report text: a nested scroll area obscured parts of longer descriptions.
+- Form: a long category label and example text used too much horizontal space.
+- Validation: the 2,000-character limit was hidden, errors lacked a summary, and radio errors were associated only with the fieldset.
+- Typography: headings and field labels needed clearer weight differences.
+- No gradients, glows, emoji, badges, decorative cards, or unnecessary animation were found. The review recommended focused refinement.
 
-## Richtung
+## Design direction at the time
 
-- Produkt: Menschen in Mannheim bereiten einen Schaden zur eigenen Weitergabe vor.
-- Charakter: sachlich, verlässlich, direkt.
-- Umfeld: Straße und Haltestelle, lesbar unterwegs und bei wenig Zeit.
-- Akzente: Lime kennzeichnet gewählte Kategorie und Hauptaktion; die übrige Oberfläche bleibt ruhig und der Text dunkelblau.
-- Wiedererkennung: ein durchgehend lesbarer Meldetext mit Kategorie und Mannheimer Ort, ohne dekorative Ersatzgrafik.
+A practical tool for people reporting damage in Mannheim: readable outdoors, direct, and reliable. Navy text and lime marked the primary action and selected category. The report itself was the relevant visual content.
 
-## Neun Durchgänge
+## Changes recorded
 
-1. **Abstände:** Header auf 16 px vertikales Padding, mobiler Hauptbereich auf 24 px und Titelabstand auf 24 px reduziert. Gruppen bleiben auf dem 4-px-Raster. Die 52-px-Klickflächen und mindestens 48 px für Nebenaktionen bleiben erhalten.
-2. **Farbe:** vorhandenes Dunkelblau/Lime beibehalten. Kein zusätzlicher Farbakzent; Fehlermeldungen haben semantisches Rot und Text. Keine farbigen Flächen zur Dekoration ergänzt.
-3. **Icons:** keine notwendig, keine ergänzt. Radiobuttons zeigen Auswahl zusätzlich zur Farbe.
-4. **Text:** Kategorie auf „Straße / Weg“ gekürzt, Beispieltext verkürzt. Anleitung zum Kopieren und anschließenden Öffnen des Formulars gestrafft. Quellenbegründung aufklappbar; die ungeklärte Zuständigkeit für die Glasscheibe bleibt direkt sichtbar.
-5. **Typografie:** Haupt- und Abschnittsüberschrift auf Gewicht 500. Schriftgrößen in rem; Eingaben und primäre Inhalte mindestens 1 rem, Hinweise 0,875 rem. Systemschrift benötigt keinen externen Fontabruf.
-6. **Layout:** Textvorschau als umbrechender Textblock statt eines verschachtelt scrollenden Textfelds. Kopieraktion steht vor dem externen Kontaktformular-Link; „Angaben bearbeiten“ bleibt als ruhige Textaktion erhalten. Sehr lange Wörter brechen um.
-7. **Details:** sichtbarer Zeichenzähler, Fehlerzusammenfassung mit `role=alert`, Fehlerzuordnung auch direkt an den Radios. Clipboard-Fehler fokussiert und markiert den Text für manuelles Kopieren. Quellenstand kommt aus den Kontaktdaten, statt separat in der Oberfläche festgeschrieben zu sein.
-8. **Visuals:** tatsächlicher Meldetext ist der relevante Inhalt. Keine Bilder, Karten, Illustrationen oder Hero-Flächen ergänzt.
-9. **Bewegung:** statische Oberfläche beibehalten; keine Animation nötig. Hover und Tastaturfokus bleiben sichtbar.
+1. **Spacing:** reduced header, mobile content, and heading spacing while retaining 52 px primary targets and at least 48 px secondary targets.
+2. **Color:** kept navy and lime, with semantic red for errors.
+3. **Icons:** retained native radio indicators; no icons were needed for this refinement.
+4. **Copy:** shortened the category to “Straße / Weg,” reduced example text, and made source details expandable. Unconfirmed maintenance responsibility remained visible.
+5. **Typography:** reduced heading weight to 500. Inputs and primary content remained at least 1 rem; hints used 0.875 rem. The system font required no external request.
+6. **Layout:** replaced the nested scrolling preview with wrapping text. Copying came before the external form link; editing remained available.
+7. **Feedback:** added a character counter, an alert summary, and radio-level error associations. Clipboard failure focused and selected the report text for manual copying. Source dates came from contact data.
+8. **Visuals:** kept the actual report central, without images, maps, illustrations, or hero sections.
+9. **Motion:** retained a static layout with visible hover and keyboard focus.
 
-## Nachprüfung
+## Verification recorded
 
-Auditpunkte im Code bearbeitet. Lint, Produktionsbuild und sieben Logiktests bestanden. HTML und beide Produktionsassets wurden über den lokalen Previewserver mit HTTP 200 ausgeliefert. Die Textkontraste für Dunkelblau auf Lime, Hinweistext auf Seitenhintergrund und Fehlertext auf Seitenhintergrund wurden rechnerisch mit mindestens 4,5:1 geprüft. Visuelle Nachprüfung, echte Clipboard-Integration, mobile Bildschirmtastatur und vollständiger Browserablauf sind mangels genehmigten Browserzugriffs offen. Keine Behauptung eines durchgeführten Bildschirm- oder Gerätetests.
+Lint, the production build, and seven logic tests passed. The local preview served HTML and both production assets with HTTP 200. Calculated text contrasts met at least 4.5:1.
+
+Visual review, real clipboard integration, the full browser flow, and a mobile keyboard remained unverified because browser access was unavailable. Later work and browser checks are documented in [the website design notes](website-design.md).
