@@ -6,6 +6,8 @@ Mit FixMyMA kannst du einen Schaden in Mannheim beschreiben, den passenden Melde
 
 [Ablauf](#ablauf) · [Lokal starten](#lokal-starten) · [Meldewege](#meldewege-und-quellen) · [Organisation](https://github.com/fixmyma)
 
+Die Oberfläche verwendet Tailwind CSS 4 über das Vite-Plugin, gemeinsame Farb- und Schrifttokens sowie ergänzende Komponentenstile. Manrope wird lokal mit der App ausgeliefert; dafür ist kein externer Fontabruf nötig. Header und Footer bieten Sprungnavigation, das Formular eine Fortschrittsanzeige und die Ablaufhilfe erklärt die eigene Weitergabe. Die [Designbewertung und Gestaltungsrichtung](docs/website-design.md) halten die Entscheidungen und Prüfungen fest.
+
 ## Ablauf
 
 Kategorie, Ort und Beschreibung eingeben, dann „Meldung vorbereiten“. In der Vorschau lassen sich die Angaben prüfen, kopieren und mit „Angaben bearbeiten“ ohne Datenverlust ändern. Ohne Clipboard-Zugriff wird der Text zum manuellen Kopieren markiert. Die Angaben liegen nur im React-Speicher; ein Neuladen verwirft sie. Keine Daten werden automatisch an eine Meldestelle übertragen.
@@ -48,6 +50,8 @@ Dependabot prüft npm-Abhängigkeiten und GitHub Actions montags um 09:00 Uhr (E
 
 CodeQL verwendet GitHubs Default Setup für JavaScript/TypeScript. Ergebnisse stehen unter **Security → Code scanning**; Dependabot-Hinweise unter **Security → Dependabot**.
 
-## Noch manuell prüfen
+## Browserprüfung und offene Gerätetests
 
-Bei 390 px und Desktop: leeres Formular absenden, Fehler/Fokus prüfen; Haltestelle / Waldhof Nord / Glasschaden eingeben; Vorschau prüfen; zurückgehen und Eingaben ändern; Text kopieren und in einen lokalen Texteditor einfügen; verweigerte Clipboard-Berechtigung und unbekannte Orte prüfen. Auch Tastaturbedienung, Zoom und echte mobile Bildschirmtastatur sind zu prüfen.
+Am 28.11.2026 mit Playwright in Chromium bei 390 px und 1440 px geprüft: leeres Formular mit Fehlerzuordnung und Fokus, Haltestelle / Waldhof Nord / Glasschaden, Vorschau, Bearbeiten ohne Datenverlust, echtes Schreiben und Lesen der Zwischenablage, manuelles Kopieren nach simuliertem Clipboard-Berechtigungsfehler, unbekannte Meldewege, 2.000 Zeichen ohne horizontalen Überlauf sowie Header-/Footer-Sprungnavigation. Skip-Link, Radioauswahl per Pfeiltaste und Tab zum Ortsfeld wurden ebenfalls geprüft. Layouts bei 320, 390, 768, 1024 und 1440 px blieben innerhalb der Bildschirmbreite.
+
+Offen bleiben echte Mobilgeräte und Bildschirmtastatur, Safari/Firefox, Screenreader sowie eine vollständige Prüfung bei Browserzoom. Die Browserprüfung ersetzt diese Gerätetests nicht.
