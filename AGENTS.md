@@ -15,6 +15,7 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 ## Git und Branches
 
 - Prüfe vor jeder Aufgabe `git status`, den aktuellen Branch und vorhandene Anweisungen. Bewahre lokale Änderungen des Nutzers; überschreibe, verwerfe oder committe sie nicht ungefragt mit.
+- **Dieses öffentliche Repository ausschließlich mit der privaten Identität verwenden:** Git-Autor und Committer `Adem <a.ragam2007@gmail.com>`, GitHub-Account `ademragam`. Vor Commits beide Identitäten mit `git var GIT_AUTHOR_IDENT` und `git var GIT_COMMITTER_IDENT` prüfen; vor Pushes den Account mit `gh api --hostname github.com user` prüfen. SAP-Identitäten und SAP-Signierschlüssel hier niemals verwenden; sie gehören ausschließlich in die Firmenumgebung.
 - **Für jede neue Änderungsaufgabe zuerst einen eigenen Branch erstellen, bevor irgendeine Datei geändert wird.** Das gilt auch für Tests, Dokumentation, Konfiguration, Abhängigkeiten und diese Datei.
 - Basis ist der aktuelle Stand von `origin/main`: zuerst `git fetch origin`, dann beispielsweise `git switch -c test/should-test-names origin/main`. Nicht versehentlich das Tracking des neuen Branches auf `origin/main` belassen; beim ersten Push `git push -u origin <branch>` verwenden.
 - Verwende aussagekräftige Namen mit `feat/`, `fix/`, `test/`, `docs/`, `refactor/` oder `chore/`.
