@@ -52,7 +52,8 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 - Tests mit Vitest und TypeScript schreiben.
 - **Jede Testbeschreibung bei `test` oder `it` muss mit `should` beginnen**, gefolgt vom erwarteten Verhalten. Das gilt auch für parametrisierte Tests. Beispiel: `test('should reject an empty location', ...)`.
 - `describe` benennt das getestete Thema und benötigt keinen `should`-Präfix.
-- Verhalten und relevante Fehlerfälle prüfen. Keine Tests hinzufügen, die lediglich die Implementierung nachbauen. Bei Änderungen vorhandene sinnvolle Testabdeckung erhalten.
+- **Nur die nötigen, aussagekräftigen Tests schreiben.** Geändertes Verhalten und relevante Fehlerfälle absichern; vorhandene sinnvolle Testabdeckung erhalten. Keine zusätzlichen Tests nur für Testanzahl oder Coverage.
+- Keine Tests, die die Implementierung nachbauen oder lediglich feste Werte, triviale Rechnungen oder die eigene Mock-Konfiguration bestätigen. Bei kleinen, reversiblen UI- oder Textänderungen reichen oft vorhandene Prüfungen und gezielte Browserchecks; neue Tests nur bei zusätzlichem Nutzen.
 - Vor einem Commit mit Code-, Test-, Abhängigkeits- oder CI-Änderungen ausführen: `npm test`, `npm run lint` und `npm run build`. Fehler aus den eigenen Änderungen beheben. `npm run build` prüft auch die TypeScript-Typen der Tests.
 - Bei reinen Dokumentationsänderungen mindestens den Diff auf Inhalt und mit `git diff --check` prüfen; nicht unnötig Builds wiederholen.
 - Auf Windows bei gesperrtem `npm.ps1` die Variante `npm.cmd` verwenden. Watch-Modus für die Entwicklung: `npm run test:watch`.
@@ -63,6 +64,6 @@ FixMyMA hilft Menschen in Mannheim, Schäden im öffentlichen Raum zu beschreibe
 
 - **Conventional Commits mit klaren englischen Nachrichten verwenden:** `type: imperative description` oder `type(scope): imperative description`. Geeignete Typen sind `feat`, `fix`, `refactor`, `test`, `docs`, `build`, `ci` und `chore`. Beispiele: `feat: add live report preview`, `fix(clipboard): preserve manual copy selection`, `docs: require incremental conventional commits`.
 - Kleine, zusammengehörige Commits während der Arbeit erstellen. Die Nachricht benennt die tatsächliche Änderung; keine unspezifischen Namen wie `update`, `changes` oder `WIP`. Relevante Prüfungen vor Code-Commits durchführen; reine Dokumentationscommits brauchen keinen erneuten Build.
-- PR-Titel und Beschreibung auf Englisch schreiben. Problem bzw. Ziel, resultierendes Verhalten, relevante Änderungen und tatsächlich ausgeführte Prüfungen nennen. Offene Prüflücken angeben.
+- PR-Titel und Beschreibung auf Englisch schreiben. **Beschreibung kurz und konkret halten:** Ziel bzw. Problem, wichtigste Änderungen und tatsächlich ausgeführte Prüfungen. Relevante Prüflücken knapp nennen; keine langen Dateilisten, Commit-Chronologien oder ausführlichen Testprotokolle.
 - Keine fremden oder sachfremden Änderungen in einen Commit oder PR aufnehmen.
 - Zum Abschluss kurz nennen: was geändert wurde, Branch, gegebenenfalls Commit-Hash und PR-Link, Prüfergebnisse sowie offene Punkte. Klar zwischen lokal geändert, committet, gepusht, PR erstellt und gemergt unterscheiden.
